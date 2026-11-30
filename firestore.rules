@@ -1,22 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Helper function to check if user is authenticated
-    function isAuthorizedUser() {
-      return request.auth != null;
+    function isVaultMember(vaultId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/vault_access/$(vaultId)/members/$(request.auth.uid));
     }
 
-    // Secure family vaults
-    match /family_vaults/{vaultId} {
-      allow read, write: if isAuthorizedUser();
-      
-      match /{allSubcollections=**} {
-        allow read, write: if isAuthorizedUser();
-      }
+    // Membership is provisioned by a trusted administrator. The recursive match
+    // includes the vault document and all descendant documents.
+    match /family_vaults/{vaultId}/{document=**} {
+      allow read, write: if isVaultMember(vaultId);
     }
 
-    // Deny all other access by default
+    // Clients cannot read or modify membership records or other collections.
     match /{document=**} {
       allow read, write: if false;
     }

@@ -41,3 +41,27 @@ refactors and changes to cloud resources or live data.
 
 In a pull request, explain the problem, resulting behavior, verification and
 remaining limits. Disclose AI assistance and be prepared to explain the patch.
+
+## Firestore rules for the legacy prototype
+
+The optional cloud vault grants access by Firebase Auth UID and vault ID. The
+browser's email whitelist is a sign-in convenience. Firestore authorizes each
+read and write using a separate membership record.
+
+Before deploying these rules to an existing project, reconcile the intended
+family roster and find the matching UIDs in that project's Firebase Auth user
+list. A trusted project administrator must create one document at
+`vault_access/<vaultId>/members/<uid>` for each intended vault member, using the
+same vault ID configured by `VITE_FIRESTORE_VAULT_DOC`. The default is
+`default_family`. An empty document is sufficient, since its existence grants
+access. To revoke access, delete that membership document. Clients cannot manage
+these records. Check that provisioned accounts can still read and update their
+vault before enabling the rules for an existing installation.
+
+Run the authorization tests against the local Firestore emulator with Node.js
+22 or later and Java 21. The demo project ID keeps this test local.
+
+```sh
+npm ci
+npx --yes firebase-tools@15.37.0 emulators:exec --only firestore --project demo-moneymoney-rules 'npm run test:firestore'
+```

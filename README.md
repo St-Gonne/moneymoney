@@ -195,5 +195,10 @@ publication updates its story and release plan, not its deployment certification
 The repository also includes `npm run test:xirr`, `npm run test:tax`,
 `npm run test:ui` and `python3 backend/tests/run_all_tests.py`.
 
-I make the product decisions and review the results. AI coding tools write the
-implementation under my direction. [MIT license](LICENSE).
+I make the product decisions and direct the work of AI coding tools.
+In the earlier prototype, OpenAI Codex implemented and tested the
+[Firestore membership rules](https://github.com/St-Gonne/moneymoney/pull/15)
+and contributed to the [re2js](https://github.com/St-Gonne/moneymoney/pull/16)
+and [gRPC](https://github.com/St-Gonne/moneymoney/pull/17) updates.
+These examples describe work on the prototype. The current Clarity release
+lives in `clarity/`. [MIT license](LICENSE).
